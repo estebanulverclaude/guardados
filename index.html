@@ -117,6 +117,17 @@ dialog::backdrop{background:rgba(10,14,12,.55)}
 .steps li{display:flex;flex-direction:column;gap:2px}
 .steps li span{color:var(--muted);font-size:14px}
 .steps a{color:var(--accent);font-weight:700;font-size:14px;align-self:flex-start}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.clist-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.clist li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.clist .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:20px;padding-top:4px}
+.clist .cbox{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;padding:0;color:transparent}
+.clist .cbox[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.clist .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.clist .txt span{color:var(--muted);font-size:13px}
+.clist .txt p{margin:2px 0 0;font-size:14px}
+.clist .txt a{color:var(--accent);font-weight:700;font-size:13px;align-self:flex-start}
+.clist li.on b{text-decoration:line-through;opacity:.6}
 .ch{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:12px;padding:12px}
 .ch-stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-variant-numeric:tabular-nums}
 .cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
@@ -161,6 +172,7 @@ const CATS = [
 
 /* Ítems guardados. Los más nuevos arriba. */
 const ITEMS = [
+  {id:"lista-pijamasurf-21", cat:"pelis", title:"21 películas que sacuden la conciencia", note:"Lista de Pijama Surf con pelis que te llevan a preguntarte qué es real, quién sos y qué hacés con tu vida. La ordené para vos: primero las que enganchan con lo que ya guardaste (Nolan, sueños, reencarnación, IA e imagen), y al final las más lentas y densas. Tachá cada una cuando la veas.", facts:{"Fuente": "Pijama Surf, nota de Luis Alberto Hara", "Publicada": "14 de julio de 2016", "Cantidad": "20 pelis + bonus de 2 documentales"}, checklist:[{"id": "relatos-salvajes", "name": "Relatos salvajes", "meta": "2014 · Damián Szifron", "link": "https://www.justwatch.com/ar/buscar?q=Relatos%20salvajes", "detail": "Para arrancar liviano y en casa: seis historias de gente que explota contra el sistema. Si ya la viste, tachala y seguí."}, {"id": "abre-los-ojos", "name": "Abre los ojos", "meta": "1997 · Alejandro Amenábar", "link": "https://www.justwatch.com/ar/buscar?q=Abre%20los%20ojos", "detail": "Si te gustaron El truco final y Tenet, esta es la puerta de entrada: un tipo que no distingue el sueño de la realidad. Giro final de los buenos."}, {"id": "paprika", "name": "Paprika", "meta": "2006 · Satoshi Kon", "link": "https://www.justwatch.com/ar/buscar?q=Paprika%202006", "detail": "Anime sobre una máquina para entrar en los sueños ajenos. Es la que inspiró a Inception, así que va directo a tu veta Nolan."}, {"id": "waking-life", "name": "Waking Life", "meta": "2001 · Richard Linklater", "link": "https://www.justwatch.com/ar/buscar?q=Waking%20Life", "detail": "El corazón de la lista: un pibe va de sueño en sueño charlando sobre conciencia, libre albedrío y sentido de la vida. Ideal para verla relajado y con tiempo."}, {"id": "primer", "name": "Primer", "meta": "2004 · Shane Carruth", "link": "https://www.justwatch.com/ar/buscar?q=Primer", "detail": "Dos ingenieros descubren sin querer cómo viajar en el tiempo. Hecha con dos mangos y más enredada que Tenet: vela con atención, o dos veces."}, {"id": "enter-the-void", "name": "Enter the Void", "meta": "2009 · Gaspar Noé", "link": "https://www.justwatch.com/ar/buscar?q=Enter%20the%20Void", "detail": "Muerte, conciencia y reencarnación en Tokio, inspirada en el Libro tibetano de los muertos. Engancha con el carrusel de reencarnación que ya guardaste. Ojo: muy intensa y con luces estroboscópicas."}, {"id": "the-congress", "name": "El congreso (The Congress)", "meta": "2013 · Ari Folman", "link": "https://www.justwatch.com/ar/buscar?q=The%20Congress%202013", "detail": "Robin Wright vende su imagen digital a un estudio y termina en un mundo animado. Muy de hoy: IA, imagen de marca e identidad. Te va a dar charla para la agencia."}, {"id": "frequencies", "name": "Frequencies", "meta": "2013 · Darren Paul Fisher", "link": "https://www.justwatch.com/ar/buscar?q=Frequencies%202013", "detail": "Cada persona tiene una «frecuencia» que define su suerte y con quién puede estar. Chiquita, ingeniosa y romántica."}, {"id": "the-frame", "name": "The Frame", "meta": "2014 · Jamin Winans", "link": "https://www.justwatch.com/ar/buscar?q=The%20Frame%202014", "detail": "Una paramédica y un ladrón descubren que alguien escribe sus vidas. ¿Y si pudieras reescribir tu historia?"}, {"id": "timer", "name": "TiMER", "meta": "2009 · Jac Schaeffer", "link": "https://www.justwatch.com/ar/buscar?q=TiMER", "detail": "Un reloj en la muñeca cuenta cuánto falta para conocer al amor de tu vida. La más liviana del lote, para una noche tranqui."}, {"id": "upstream-color", "name": "Upstream Color", "meta": "2013 · Shane Carruth", "link": "https://www.justwatch.com/ar/buscar?q=Upstream%20Color", "detail": "Del mismo de Primer, pero más sensorial que lógica: dos desconocidos unidos por un parásito. Para cuando ya estés en clima."}, {"id": "under-the-skin", "name": "Under the Skin", "meta": "2013 · Jonathan Glazer", "link": "https://www.justwatch.com/ar/buscar?q=Under%20the%20Skin%202013", "detail": "Scarlett Johansson como un ser que recorre Glasgow seduciendo hombres solos. Rara e hipnótica: más para sentir que para entender."}, {"id": "in-the-mood-for-love", "name": "Con ánimo de amar (In the Mood for Love)", "meta": "2000 · Wong Kar-wai", "link": "https://www.justwatch.com/ar/buscar?q=In%20the%20Mood%20for%20Love", "detail": "La mejor puerta a la trilogía de Wong Kar-wai sobre amor, tiempo y memoria. Dos vecinos que descubren que sus parejas los engañan. Visualmente, una joya."}, {"id": "2046", "name": "2046", "meta": "2004 · Wong Kar-wai", "link": "https://www.justwatch.com/ar/buscar?q=2046%20Wong%20Kar-wai", "detail": "Sigue a In the Mood for Love: un escritor recuerda sus amores y escribe sobre un tren a 2046, donde nada cambia. Mejor verla después de la anterior."}, {"id": "days-of-being-wild", "name": "Days of Being Wild", "meta": "1990 · Wong Kar-wai", "link": "https://www.justwatch.com/ar/buscar?q=Days%20of%20Being%20Wild", "detail": "La primera de la trilogía, como precuela: un seductor en el Hong Kong de los 60. Si las otras dos te atraparon, cerrá con esta."}, {"id": "melancolia", "name": "Melancolía (Melancholia)", "meta": "2011 · Lars von Trier", "link": "https://www.justwatch.com/ar/buscar?q=Melancholia", "detail": "Dos hermanas frente a un planeta que va a chocar con la Tierra. Hermosa y pesada: guardala para un día que tengas ganas de algo profundo."}, {"id": "ikiru", "name": "Ikiru (Vivir)", "meta": "1952 · Akira Kurosawa", "link": "https://www.justwatch.com/ar/buscar?q=Ikiru", "detail": "Un burócrata se entera de que le queda poco y busca hacer algo con sentido. En blanco y negro y lenta, pero de las que te quedan."}, {"id": "solaris", "name": "Solaris", "meta": "1972 · Andréi Tarkovski", "link": "https://www.justwatch.com/ar/buscar?q=Solaris%201972", "detail": "Un planeta que materializa tus recuerdos y culpas. Cine lento de verdad: dejala para cuando ya estés entrenado con las anteriores."}, {"id": "stalker", "name": "Stalker", "meta": "1979 · Andréi Tarkovski", "link": "https://www.justwatch.com/ar/buscar?q=Stalker%201979", "detail": "Tres hombres buscan una habitación que cumple tu deseo más íntimo. La más contemplativa de todas; mejor después de Solaris."}, {"id": "himizu", "name": "Himizu", "meta": "2011 · Sion Sono", "link": "https://www.justwatch.com/ar/buscar?q=Himizu", "detail": "Dos adolescentes en el Japón golpeado por el tsunami de 2011. Violenta y dura; la dejo al final porque es la que menos va con lo que te gusta."}, {"id": "pervert-guides", "name": "Bonus: Guía de cine para pervertidos + Guía ideológica", "meta": "2006 y 2012 · Sophie Fiennes, con Slavoj Žižek", "link": "https://www.justwatch.com/ar/buscar?q=The%20Pervert%27s%20Guide", "detail": "Dos documentales donde Žižek se mete en escenas de pelis famosas para explicar cómo el cine nos enseña a desear y a ver el mundo. Ideal al terminar, para releer todo lo que viste."}], link:"https://pijamasurf.com/2016/07/estas-21-peliculas-sacudiran-tu-conciencia-y-te-llevaran-a-preguntas-que-quiza-no-te-has-hecho/", linkLabel:"Ver la nota", tags:["lista de pelis", "conciencia", "filosofía", "Pijama Surf", "para ver"], added:"2026-12-25"},
   {id:"reel-dgvnpz", cat:"recetas", title:"Pollo estilo KFC (Kankay Fried Chicken)",
    note:"Pollo frito crocante estilo KFC de Kankay con @nico.r.dossi, hecho en sus sartenes inox. Dicen que toma 10 minutos. Rebozado húmedo de una sola mezcla: huevo, 100 ml de crema y 2 cucharadas colmadas de harina. No dice qué condimentos usa (\"a gusto\"); para el toque KFC suele ir pimentón, ajo en polvo, pimienta y sal. Ya tenías otra receta de Kankay guardada, la de una sola sartén.",
    img:"img/pollo-kfc-kankay.jpg", cover:"img/pollo-kfc-kankay-cover.jpg",
@@ -537,9 +549,10 @@ function render(){
     const c = catOf(i.cat), d = isDone(i), st = i.challenge ? chStats(i) : null, tickOn = st ? st.today : d;
     const media = i.cover ? `<img class="cover" src="${i.cover}" alt="" loading="lazy">`
       : i.challenge ? `<div class="ph"><span><b>Desafío</b>${i.challenge.perWeek} veces por semana</span></div>`
+      : i.checklist ? `<div class="ph"><span><b>Lista</b>${i.checklist.length} para tachar</span></div>`
       : `<div class="ph"><span><b>${i.cat==="revisar"?(i.tags.includes("post")?"Post":"Reel"):esc(i.cat==="pelis"?i.title:c.name)}</b>${i.cat==="revisar"?"sin clasificar":(i.facts&&i.facts["Año"]?esc(i.facts["Año"]):"sin imagen")}</span></div>`;
     return `<div class="cell${d?" done":""}"><button class="card" data-id="${i.id}" style="--c:var(${c.color})">${media}
-      <div class="body"><span class="cat">${esc(c.name)}</span><h2>${esc(i.title)}</h2>${lightBadge(i)}${st?`<span class="done-badge">${st.done}/${st.goal} sesiones · semana ${st.week}/${st.perWeek}</span><div class="mini" aria-hidden="true"><span style="width:${Math.min(100,Math.round(st.done/st.goal*100))}%"></span></div>`:d?`<span class="done-badge">${CHECK.replace('aria-hidden','width="12" height="12" aria-hidden')} ${esc(doneLabel(i.cat))}</span>`:""}<p>${esc(i.note)}</p>
+      <div class="body"><span class="cat">${esc(c.name)}</span><h2>${esc(i.title)}</h2>${lightBadge(i)}${i.checklist&&!d?`<span class="done-badge">${subCount(i)}/${i.checklist.length} vistas</span><div class="mini" aria-hidden="true"><span style="width:${Math.round(subCount(i)/i.checklist.length*100)}%"></span></div>`:""}${st?`<span class="done-badge">${st.done}/${st.goal} sesiones · semana ${st.week}/${st.perWeek}</span><div class="mini" aria-hidden="true"><span style="width:${Math.min(100,Math.round(st.done/st.goal*100))}%"></span></div>`:d?`<span class="done-badge">${CHECK.replace('aria-hidden','width="12" height="12" aria-hidden')} ${esc(doneLabel(i.cat))}</span>`:""}<p>${esc(i.note)}</p>
       <div class="tags">${(i.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></button>
       ${db?`<button class="tick" data-tick="${i.id}" aria-pressed="${tickOn}" aria-label="${st?(tickOn?"Desmarcar hoy":"Marcar hoy como cumplido"):(d?"Desmarcar":"Marcar como cumplida")}: ${esc(i.title)}" title="${st?"Hoy":esc(doneLabel(i.cat))}">${CHECK}</button>`:""}</div>`;
   }).join("");
@@ -559,7 +572,7 @@ function open(id){
   const facts = i.facts ? `<dl class="facts">${Object.entries(i.facts).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
   $("#sheet").style.setProperty("--c",`var(${c.color})`);
   $("#sheet").innerHTML = `${i.img?`<img src="${i.img}" alt="${esc(i.title)}">`:""}
-    <div class="in"><span class="cat">${esc(c.name)}</span><h3>${esc(i.title)}</h3>${i.challenge?"":lightBadge(i)}<p>${esc(i.note)}</p>${facts}${steps(i)}${calendar(i)}
+    <div class="in"><span class="cat">${esc(c.name)}</span><h3>${esc(i.title)}</h3>${i.challenge?"":lightBadge(i)}<p>${esc(i.note)}</p>${facts}${steps(i)}${checklist(i)}${calendar(i)}
     <div class="tags">${(i.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
     <div class="actions">${i.link?`<a class="btn primary" href="${i.link}" target="_blank" rel="noopener">${esc(i.linkLabel||"Abrir link")}</a>`:""}${i.link2?`<a class="btn" href="${i.link2}" target="_blank" rel="noopener">${esc(i.link2Label||"Otro link")}</a>`:""}
     ${db?(i.challenge?`<button class="btn" id="sheet-tick" aria-pressed="${chStats(i).today}">${chStats(i).today?"✓ Hoy cumplido · desmarcar":"Marcar hoy"}</button>`:`<button class="btn" id="sheet-tick" aria-pressed="${!!DONE[i.id]}">${DONE[i.id]?`✓ ${esc(doneLabel(i.cat))} · desmarcar`:`Marcar: ${esc(doneLabel(i.cat))}`}</button>`):""}
@@ -568,6 +581,7 @@ function open(id){
   $("#close").onclick = () => $("#dlg").close();
   const st = $("#sheet-tick");
   if(st) st.onclick = async e => { await (i.challenge ? toggleDay(i.id, ymd(new Date()), e.currentTarget) : toggleDone(i.id, e.currentTarget)); open(i.id); };
+  $("#sheet").querySelectorAll(".clist .cbox").forEach(b => b.onclick = e => toggleSub(i.id, b.dataset.sub, e.currentTarget));
   $("#sheet").querySelectorAll(".cal button[data-day]").forEach(b => b.onclick = async e => { await toggleDay(i.id, b.dataset.day, e.currentTarget); open(i.id); });
   const f = $("#edit-form");
   if(f) f.addEventListener("submit", e => { e.preventDefault(); save(i.id); });
@@ -647,7 +661,34 @@ function chStats(i){
   const week = [...Array(7)].map((_,k)=>{ const d = new Date(mon); d.setDate(mon.getDate()+k); return ymd(d); }).filter(d=>set.has(d)).length;
   return {goal:i.challenge.goal, perWeek:i.challenge.perWeek, done, week, today:set.has(t)};
 }
-const isDone = i => i.challenge ? chStats(i).done >= i.challenge.goal : !!DONE[i.id];
+const isDone = i => i.challenge ? chStats(i).done >= i.challenge.goal : !!DONE[i.id] || (!!i.checklist && subCount(i) >= i.checklist.length);
+
+/* Listas tildables dentro de una ficha (ej. pelis de una nota): cada renglón se guarda en "sesiones" con doc = item_renglón y date = id del renglón. */
+const subCount = i => { const set = SESS[i.id] || new Set(); return i.checklist.filter(x=>set.has(x.id)).length; };
+function checklist(i){
+  if(!i.checklist) return "";
+  const set = SESS[i.id] || new Set();
+  return `<div class="clist-head"><b>Orden recomendado</b><span id="clist-count">${subCount(i)} de ${i.checklist.length} vistas</span></div>
+    <ol class="clist">${i.checklist.map((x,k)=>{ const on = set.has(x.id); return `<li class="${on?"on":""}"><span class="n">${k+1}</span>
+      ${db?`<button class="cbox" data-sub="${x.id}" aria-pressed="${on}" aria-label="${on?"Desmarcar":"Marcar como vista"}: ${esc(x.name)}">${CHECK}</button>`:""}
+      <div class="txt"><b>${esc(x.name)}</b><span>${esc(x.meta||"")}</span><p>${esc(x.detail||"")}</p>${x.link?`<a href="${x.link}" target="_blank" rel="noopener">Dónde verla</a>`:""}</div></li>`; }).join("")}</ol>`;
+}
+async function toggleSub(id, sub, el){
+  if(!db) return;
+  const ref = db.collection("sesiones").doc(`${id}_${sub}`), set = SESS[id] || new Set(), was = set.has(sub), rect = el.getBoundingClientRect();
+  const it = ITEMS.find(x=>x.id===id), li = el.closest("li");
+  el.setAttribute("aria-pressed", String(!was)); li.classList.toggle("on", !was);
+  try{
+    if(was){ await ref.delete(); toast("Desmarcada."); }
+    else{
+      await ref.set({item:id, date:sub, at:new Date().toISOString()});
+      confetti(rect);
+      const n = subCount(it) + ((SESS[id]||new Set()).has(sub)?0:1);
+      toast(n >= it.checklist.length ? "¡Lista completa! 🏆" : `${CHEERS[Math.floor(Math.random()*CHEERS.length)]} Van ${n} de ${it.checklist.length}.`);
+    }
+  }catch(e){ el.setAttribute("aria-pressed", String(was)); li.classList.toggle("on", was); toast("No se pudo guardar. Probá de nuevo."); }
+  const c = document.getElementById("clist-count"); if(c) c.textContent = `${subCount(it)} de ${it.checklist.length} vistas`;
+}
 
 /* Fechas límite y semáforo: verde con tiempo, amarillo cuando se acerca, rojo cuando queda poco o venció. */
 function daysLeft(due){
